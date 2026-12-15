@@ -71,7 +71,6 @@
     return '<div class="eq ' + (cls || "") + '">' + logo(e) + '<span style="min-width:0"><b>' + h(e.club) + '</b><small>' + h(e.commune) + '</small></span></div>';
   }
   function dateFr(d) { if (!d) return "Date à définir"; var x = new Date(d + "T12:00:00"); return isNaN(x) ? d : x.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
-  function lienInscription(t) { return location.href.split("#")[0] + "#/inscription/" + t.id; }
   function nouvelId(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
 
   /* ---------- Calculs d'un tournoi ---------- */
@@ -375,7 +374,7 @@
   /* ---------- Organisation ---------- */
   function connexion() {
     if (EN_LIGNE) {
-      page('<div class="carte" style="max-width:420px;margin:30px auto"><span class="surtitre">Espace organisateurs</span><h1 class="cond" style="font-size:34px;text-transform:uppercase;margin:6px 0 14px">Connexion</h1><form id="f-co" class="grille"><label class="ch">Identifiant<input type="text" id="i-mail" autocomplete="username" autocapitalize="off" spellcheck="false"><small>ou adresse e-mail pour l\'administrateur</small></label><label class="ch">Mot de passe<input type="password" id="i-mdp" autocomplete="current-password"></label><div class="erreur" id="co-err"></div><button class="btn">Se connecter</button><p class="doux" style="font-size:13px">Pas de compte ? Demandez-le à l\'administrateur du tournoi.</p></form></div>', "#/admin");
+      page('<div class="carte connexion"><div class="co-tete"><img src="' + h(S.organisateur.logo) + '" alt=""><span>Accès réservé</span></div><span class="surtitre">Espace organisateurs</span><h1 class="cond" style="font-size:34px;text-transform:uppercase;margin:6px 0 14px">Connexion</h1><form id="f-co" class="grille"><label class="ch">Identifiant<input type="text" id="i-mail" autocomplete="username" autocapitalize="off" spellcheck="false"><small>ou adresse e-mail pour l\'administrateur</small></label><label class="ch">Mot de passe<input type="password" id="i-mdp" autocomplete="current-password"></label><div class="erreur" id="co-err"></div><button class="btn">Se connecter</button><p class="doux" style="font-size:13px">Pas de compte ? Demandez-le à l\'administrateur du tournoi.</p></form></div>', "#/admin");
       $("#i-mail").focus();
       $("#f-co").onsubmit = function (ev) {
         ev.preventDefault(); var b = $("#f-co button"); b.disabled = true; $("#co-err").textContent = "";
@@ -386,30 +385,40 @@
       };
       return;
     }
-    page('<div class="carte" style="max-width:420px;margin:30px auto"><span class="surtitre">Espace organisateurs</span><h1 class="cond" style="font-size:34px;text-transform:uppercase;margin:6px 0 14px">Connexion</h1><form id="f-co" class="grille"><label class="ch">Mot de passe<input type="password" id="i-mdp" autocomplete="current-password"></label><div class="erreur" id="co-err"></div><button class="btn">Entrer</button><p class="doux" style="font-size:13px">Démonstration : le mot de passe est <b>fcpp2027</b>. La version en ligne utilisera de vrais comptes sécurisés.</p></form></div>', "#/admin");
+    page('<div class="carte connexion"><div class="co-tete"><img src="' + h(S.organisateur.logo) + '" alt=""><span>Accès réservé</span></div><span class="surtitre">Espace organisateurs</span><h1 class="cond" style="font-size:34px;text-transform:uppercase;margin:6px 0 14px">Connexion</h1><form id="f-co" class="grille"><label class="ch">Mot de passe<input type="password" id="i-mdp" autocomplete="current-password"></label><div class="erreur" id="co-err"></div><button class="btn">Entrer</button><p class="doux" style="font-size:13px">Démonstration : le mot de passe est <b>fcpp2027</b>. La version en ligne utilisera de vrais comptes sécurisés.</p></form></div>', "#/admin");
     $("#i-mdp").focus();
     $("#f-co").onsubmit = function (ev) { ev.preventDefault(); if ($("#i-mdp").value === S.organisateur.motDePasse) { adminOk = true; try { sessionStorage.setItem("fcpp-admin", "1"); } catch (e) {} route(); } else $("#co-err").textContent = "Mot de passe incorrect."; };
   }
   function cadreAdmin(actif, contenu) {
-    var liens = S.tournois.map(function (t) { var n = equipesDe(t.id, "attente").length; return '<a href="#/admin/t/' + t.id + '/inscriptions" class="' + (actif === t.id ? "on" : "") + '"><span>' + h(t.categorie) + '</span>' + (n ? '<span class="pastille p-att">' + n + '</span>' : "") + '</a>'; }).join("");
-    page('<div class="admin-g"><aside class="side"><h4>Organisation</h4><a href="#/admin" class="' + (actif === "accueil" ? "on" : "") + '">Tableau de bord</a><h4>Tournois</h4>' + liens + '<a href="#/admin/nouveau">+ Nouveau tournoi</a><h4>Réglages</h4><a href="#/admin/donnees" class="' + (actif === "donnees" ? "on" : "") + '">Club et données</a>' + (EN_LIGNE && Distant.estAdmin() ? '<a href="#/admin/comptes" class="' + (actif === "comptes" ? "on" : "") + '">Organisateurs</a>' : "") + '<a href="#/admin/sortie">Se déconnecter</a></aside><div>' + contenu + '</div></div>', "#/admin");
+    var qui = EN_LIGNE && Distant.email ? Distant.email() : "";
+    var lien = function (href, cle, icone, txt, extra) { return '<a href="' + href + '" class="' + (actif === cle ? "on" : "") + '">' + (icone ? ico(icone) : "") + '<span class="l">' + txt + '</span>' + (extra || "") + '</a>'; };
+    var liens = S.tournois.map(function (t) { var n = equipesDe(t.id, "attente").length; return lien("#/admin/t/" + t.id + "/inscriptions", t.id, "maillot", h(t.categorie), n ? '<span class="pastille p-att" title="Inscriptions en attente">' + n + '</span>' : ""); }).join("");
+    page('<div class="admin-g adm"><aside class="side"><div class="side-tete"><img src="' + h(S.organisateur.logo) + '" alt=""><div><b>Vestiaire</b><small>' + (qui ? "Connecté : " + h(qui) : "Espace organisateurs") + '</small></div></div>' +
+      '<h4>Organisation</h4>' + lien("#/admin", "accueil", "terrain", "Tableau de bord") +
+      '<h4>Tournois</h4>' + liens + '<a href="#/admin/nouveau" class="ajout' + (actif === "nouveau" ? " on" : "") + '"><b>+</b><span class="l">Nouveau tournoi</span></a>' +
+      '<h4>Réglages</h4>' + lien("#/admin/donnees", "donnees", "stylo", "Club et données") + (EN_LIGNE && Distant.estAdmin() ? lien("#/admin/comptes", "comptes", "cle", "Organisateurs") : "") +
+      '<a href="#/admin/sortie" class="sortie">Se déconnecter</a></aside><div class="adm-c">' + contenu + '</div></div>', "#/admin");
   }
   function vueAdminAccueil() {
     var tot = S.equipes.length, att = S.equipes.filter(function (e) { return e.statut === "attente"; }).length, acc = S.equipes.filter(function (e) { return e.statut === "acceptee"; }).length, jou = S.tournois.reduce(function (s, t) { return s + t.matchs.filter(L.estJoue).length; }, 0);
+    var site = location.origin + location.pathname.replace(/index\.html$/, "");
     var lignes = S.tournois.map(function (t) {
-      var c = calcul(t), st = STATUTS[c.statut];
-      return '<div class="carte"><div class="titre" style="margin-bottom:10px"><div><span class="pastille ' + st[1] + '">' + st[0] + '</span><h2 style="margin-top:6px">' + h(t.nom) + '</h2><span class="doux">' + h(dateFr(t.date)) + '</span></div><div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn sec petit" href="#/admin/t/' + t.id + '/inscriptions">Inscriptions (' + equipesDe(t.id, "attente").length + ' en attente)</a><a class="btn sec petit" href="#/admin/t/' + t.id + '/parametres">Paramètres</a><a class="btn sec petit" href="#/admin/t/' + t.id + '/tirage">Tirage</a><a class="btn petit" href="#/admin/t/' + t.id + '/matchs">Scores</a></div></div>' +
-        '<label class="ch">Lien d\'inscription à envoyer aux clubs<div class="lien"><input readonly value="' + h(lienInscription(t)) + '"><button class="btn sec petit" data-copie="' + h(lienInscription(t)) + '">Copier</button></div></label></div>';
+      var c = calcul(t), st = STATUTS[c.statut], acc = equipesDe(t.id, "acceptee").length, att = equipesDe(t.id, "attente").length, pc = Math.min(100, Math.round(acc / (t.maxEquipes || 1) * 100));
+      return '<div class="carte tadm"><div class="tadm-cat"><b>' + h(t.categorie) + '</b><span class="pastille ' + st[1] + '">' + st[0] + '</span></div>' +
+        '<div class="tadm-c"><h2>' + h(t.nom) + '</h2><div class="tadm-m"><span>' + ico("cal") + h(dateFr(t.date)) + '</span>' + (t.lieu ? '<span>' + ico("lieu") + h(t.lieu) + '</span>' : "") + '<span>' + ico("terrain") + t.matchs.filter(L.estJoue).length + ' / ' + t.matchs.length + ' matchs joués</span></div>' +
+        '<div class="tadm-j"><div class="jauge"><i data-l="' + pc + '%" style="width:0"></i></div><small><b>' + acc + ' / ' + t.maxEquipes + '</b> équipes retenues' + (att ? ' · <b class="att">' + att + ' en attente</b>' : "") + '</small></div></div>' +
+        '<div class="tadm-a"><a href="#/admin/t/' + t.id + '/inscriptions">' + ico("equipe") + 'Inscriptions' + (att ? '<i>' + att + '</i>' : "") + '</a><a href="#/admin/t/' + t.id + '/parametres">' + ico("stylo") + 'Paramètres</a><a href="#/admin/t/' + t.id + '/tirage">' + ico("des") + 'Tirage</a><a class="prim" href="#/admin/t/' + t.id + '/matchs">' + ico("sifflet") + 'Scores</a></div></div>';
     }).join("");
     cadreAdmin("accueil", '<div class="titre"><div><span class="surtitre">Organisation</span><h1>Tableau de bord</h1></div><a class="btn" href="#/admin/nouveau">+ Nouveau tournoi</a></div>' +
-      '<div class="stats"><div><b data-compte="' + S.tournois.length + '">0</b><span>tournois</span></div><div><b data-compte="' + tot + '">0</b><span>inscriptions reçues</span></div><div><b data-compte="' + att + '">0</b><span>en attente</span></div><div><b data-compte="' + acc + '">0</b><span>équipes retenues · ' + jou + ' matchs joués</span></div></div>' +
+      '<div class="stats"><div><b data-compte="' + S.tournois.length + '">0</b><span>tournois</span></div><div><b data-compte="' + tot + '">0</b><span>inscriptions reçues</span></div><div class="chaud"><b data-compte="' + att + '">0</b><span>en attente</span></div><div><b data-compte="' + acc + '">0</b><span>équipes retenues · ' + jou + ' matchs joués</span></div></div>' +
+      '<div class="partage">' + ico("coupe") + '<div><b>Adresse du site à envoyer aux clubs</b><span>' + h(site) + '</span></div><button class="btn sec petit" data-copie="' + h(site) + '">Copier</button></div>' +
       (lignes || '<div class="carte vide">Aucun tournoi. ' + (EN_LIGNE ? "Créez le premier avec « + Nouveau tournoi » (un par catégorie)." : "Créez-en un, ou chargez l\'exemple dans « Club et données ».") + '</div>'));
-    $$("[data-copie]").forEach(function (b) { b.onclick = function () { var v = b.dataset.copie; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { toast("Lien copié"); }, function () { b.previousSibling.select(); document.execCommand("copy"); toast("Lien copié"); }); }; });
+    $$("[data-copie]").forEach(function (b) { b.onclick = function () { var v = b.dataset.copie; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { toast("Adresse copiée"); }, function () { window.prompt("Adresse du site :", v); }); }; });
   }
   function ongletsAdmin(t, actif) {
     var n = equipesDe(t.id, "attente").length;
-    return '<div class="titre"><div><span class="surtitre">' + h(t.categorie) + '</span><h1>' + h(t.nom) + '</h1></div><a class="btn sec" href="#/t/' + t.id + '">Voir la page publique</a></div><div class="onglets">' +
-      [["inscriptions", "Inscriptions" + (n ? '<span class="n">' + n + '</span>' : "")], ["parametres", "Paramètres"], ["tirage", "Tirage au sort"], ["matchs", "Matchs et scores"]].map(function (o) { return '<a href="#/admin/t/' + t.id + '/' + o[0] + '" class="' + (o[0] === actif ? "on" : "") + '">' + o[1] + '</a>'; }).join("") + '</div>';
+    return '<div class="titre"><div><span class="surtitre">' + h(t.categorie) + '</span><h1>' + h(t.nom) + '</h1></div><a class="btn clair" href="#/t/' + t.id + '">Voir la page publique</a></div><div class="onglets noir">' +
+      [["inscriptions", ico("equipe") + "Inscriptions" + (n ? '<span class="n">' + n + '</span>' : "")], ["parametres", ico("stylo") + "Paramètres"], ["tirage", ico("des") + "Tirage au sort"], ["matchs", ico("sifflet") + "Matchs et scores"]].map(function (o) { return '<a href="#/admin/t/' + t.id + '/' + o[0] + '" class="' + (o[0] === actif ? "on" : "") + '">' + o[1] + '</a>'; }).join("") + '</div>';
   }
 
   var ouvert = {}, filtreInsc = "tous";
@@ -564,7 +573,7 @@
     var c = calcul(t), y = window.scrollY, foc = document.activeElement && document.activeElement.id;
     var total = t.matchs.length;
     cadreAdmin(t.id, ongletsAdmin(t, "matchs") +
-      '<div class="stats"><div><b>' + c.joues + ' / ' + total + '</b><span>matchs joués</span></div><div><b>' + c.poule.filter(L.estJoue).length + ' / ' + c.poule.length + '</b><span>matchs de poule</span></div><div><b>' + c.finale.filter(L.estJoue).length + ' / ' + c.finale.length + '</b><span>phase finale</span></div><div><b>' + STATUTS[c.statut][0] + '</b><span>étape</span></div></div>' +
+      '<div class="stats"><div><b>' + c.joues + ' / ' + total + '</b><span>matchs joués</span></div><div><b>' + c.poule.filter(L.estJoue).length + ' / ' + c.poule.length + '</b><span>matchs de poule</span></div><div><b>' + c.finale.filter(L.estJoue).length + ' / ' + c.finale.length + '</b><span>phase finale</span></div><div class="txt"><b>' + STATUTS[c.statut][0] + '</b><span>étape</span></div></div>' +
       '<div class="filtres"><select id="fa-p"><option value="">Toutes les phases</option>' + t.poules.map(function (p) { return '<option value="' + p.nom + '"' + (filtreAdmin.poule === p.nom ? " selected" : "") + '>Poule ' + p.nom + '</option>'; }).join("") + (c.finale.length ? '<option value="FIN"' + (filtreAdmin.phase === "finale" ? " selected" : "") + '>Phase finale</option>' : "") + '</select><select id="fa-e"><option value="">Tous les matchs</option><option value="a"' + (filtreAdmin.etat === "a" ? " selected" : "") + '>À jouer</option><option value="j"' + (filtreAdmin.etat === "j" ? " selected" : "") + '>Joués</option></select></div>' +
       listeMatchs(t, c, true, filtreAdmin) +
       '<div class="poules" style="margin-top:20px">' + t.poules.map(function (p) { return tableClassement(t, p, c.classements[p.nom]); }).join("") + '</div>');
