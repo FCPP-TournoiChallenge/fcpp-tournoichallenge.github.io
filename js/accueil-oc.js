@@ -14,7 +14,7 @@ window.AccueilOC = (function () {
   function ini(n) { var m = court(n).split(/[\s-]+/).filter(Boolean); return ((m[0] || "?")[0] + (m[1] ? m[1][0] : (m[0] || "")[1] || "")).toUpperCase(); }
   function butsAcc(m) {
     if (!m.buts || !m.buts.length) return "";
-    var col = function (c) { return m.buts.filter(function (b) { return b.c === c; }).map(function (b) { return "<span>" + h(b.t) + "</span>"; }).join(""); };
+    var col = function (c) { return m.buts.filter(function (b) { return b.c === c; }).map(function (b) { return "<span>" + (b.k ? '<i class="carton ' + b.k + '"></i>' : "") + h(b.t) + "</span>"; }).join(""); };
     return '<div class="oc-bu"><div>' + col("a") + '</div><div>' + col("b") + '</div></div>';
   }
   function blason(nom, logo) { return logo ? '<img class="os-ecu" src="' + h(logo) + '" alt="">' : '<i>' + h(ini(nom)) + '</i>'; }
