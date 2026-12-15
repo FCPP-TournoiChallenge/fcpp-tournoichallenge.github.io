@@ -117,6 +117,6 @@ la liste n'est visible que des organisateurs, et elle est à supprimer après le
 
 ## Droits d'utilisation
 
-© 2026 Oussama Fertini, concepteur et développeur du site. Tous droits réservés.
+© 2026 [Oussama Fertini](https://www.linkedin.com/in/oussama-fertini-2b5bb21a2/), concepteur et développeur du site. Tous droits réservés.
 Utilisation réservée au FC Pays de Palluau ; toute autre copie, réutilisation ou adaptation est interdite
 sans accord écrit. Le détail est dans [LICENSE](LICENSE).
