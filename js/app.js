@@ -1,3 +1,4 @@
+/* © 2026 Oussama Fertini. Tous droits réservés. Utilisation réservée au FC Pays de Palluau (voir LICENSE). */
 /* Tournoi FCPP : interface (pages publiques, inscription, espace organisateur). */
 (function () {
   "use strict";
@@ -102,7 +103,7 @@
       (!EN_LIGNE ? '<div class="mode">Démonstration : les données restent dans ce navigateur. La version en ligne les partagera entre tous les clubs.</div>' : "") +
       '<header class="top"><div class="w"><a class="brand" href="#/"><img src="' + h(org.logo) + '" alt=""><span><b>' + h(org.evenement || org.nom) + '</b><small>' + h(org.nom) + '</small></span></a>' +
       '<nav class="nav">' + nav.map(function (n) { return '<a href="' + n[0] + '" class="' + (actif === n[0] ? "on" : "") + (n[0] === "#/admin" ? " admin" : "") + '">' + n[1] + '</a>'; }).join("") + '</nav></div></header>' +
-      '<main><div class="w">' + contenu + '</div></main><footer>' + h(org.evenement || "") + ' · ' + h(org.nom) + '</footer>' +
+      '<main><div class="w">' + contenu + '</div></main><footer><div>' + h(org.evenement || "") + ' · ' + h(org.nom) + '</div><div class="credit">Site conçu et développé par <b>Oussama Fertini</b> · © 2026 · Utilisation réservée au FC Pays de Palluau</div></footer>' +
       '<nav class="bas">' + nav.map(function (n) { return '<a href="' + n[0] + '" class="' + (actif === n[0] ? "on" : "") + '"><b>' + n[2] + '</b>' + n[1] + '</a>'; }).join("") + '</nav>';
     if (!page.garderDefilement) window.scrollTo(0, 0);
     animer();

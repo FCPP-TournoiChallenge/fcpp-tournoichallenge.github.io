@@ -1,3 +1,4 @@
+/* © 2026 Oussama Fertini. Tous droits réservés. Utilisation réservée au FC Pays de Palluau (voir LICENSE). */
 /* Tournoi FCPP : synchronisation avec Supabase.
    Le site garde l'état en mémoire (S) ; après chaque modification, synchroniser(S) envoie seulement
    ce qui a changé, au plus juste : un score = un match (fonction saisir_match), une inscription = fonction inscrire. */

@@ -1,3 +1,4 @@
+/* © 2026 Oussama Fertini. Tous droits réservés. Utilisation réservée au FC Pays de Palluau (voir LICENSE). */
 // Fonction Edge « organisateurs » : gestion des comptes organisateurs depuis le site.
 // Seul un compte de rôle « admin » peut l'appeler. Elle tourne chez Supabase avec la clé secrète,
 // qui ne quitte jamais le serveur (le site, lui, n'a que la clé publique).

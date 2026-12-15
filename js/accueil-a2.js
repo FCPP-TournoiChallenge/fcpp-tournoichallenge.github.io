@@ -1,3 +1,4 @@
+/* © 2026 Oussama Fertini. Tous droits réservés. Utilisation réservée au FC Pays de Palluau (voir LICENSE). */
 /* Accueil « A2 » : entrée des joueurs par le tunnel, puis le ballon suit le défilement
    le long d'un trait de craie, à travers les étapes du tournoi.
    app.js appelle AccueilA2.html(donnees) puis AccueilA2.monter(), et AccueilA2.demonter()

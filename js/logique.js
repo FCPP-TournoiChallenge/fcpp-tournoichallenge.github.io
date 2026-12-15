@@ -1,3 +1,4 @@
+/* © 2026 Oussama Fertini. Tous droits réservés. Utilisation réservée au FC Pays de Palluau (voir LICENSE). */
 /* Tournoi FCPP : logique pure (aucun accès à la page ni au stockage).
    Classements, départages, tirage au sort, calendrier des poules, planning, tableau final. */
 (function (racine) {

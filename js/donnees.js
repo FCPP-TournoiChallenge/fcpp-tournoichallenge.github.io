@@ -1,3 +1,4 @@
+/* © 2026 Oussama Fertini. Tous droits réservés. Utilisation réservée au FC Pays de Palluau (voir LICENSE). */
 /* Tournoi FCPP : listes fixes et stockage. */
 (function (racine) {
   "use strict";

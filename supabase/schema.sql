@@ -1,3 +1,4 @@
+-- © 2026 Oussama Fertini. Tous droits réservés. Utilisation réservée au FC Pays de Palluau (voir LICENSE).
 -- =====================================================================
 --  Challenge de Vendée (FC Pays de Palluau) : base de données Supabase
 --  À coller dans Supabase > SQL Editor > New query, puis « Run ».

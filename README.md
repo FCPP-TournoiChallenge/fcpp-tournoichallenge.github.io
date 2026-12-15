@@ -111,3 +111,9 @@ sinon certains navigateurs garderaient l'ancienne version en mémoire.
 
 Les joueurs sont surtout des mineurs : le formulaire ne demande que le minimum (prénom, nom, licence, année de naissance),
 la liste n'est visible que des organisateurs, et elle est à supprimer après le tournoi (bouton 🗑 ou « Tout effacer »).
+
+## Droits d'utilisation
+
+© 2026 Oussama Fertini, concepteur et développeur du site. Tous droits réservés.
+Utilisation réservée au FC Pays de Palluau ; toute autre copie, réutilisation ou adaptation est interdite
+sans accord écrit. Le détail est dans [LICENSE](LICENSE).
