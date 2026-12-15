@@ -96,7 +96,7 @@
 
   /* ---------- Mise en page générale ---------- */
   function page(contenu, actif) {
-    if (window.AccueilA2) AccueilA2.demonter();
+    if (window.AccueilOC) AccueilOC.demonter();
     var org = S.organisateur;
     var nav = [["#/", "Tournois", ico("coupe")], ["#/inscription", "S'inscrire", ico("stylo")], ["#/admin", adminOk ? "Organisation" : "Organisateurs", ico("cle")]];
     app.innerHTML =
@@ -176,7 +176,7 @@
     }).join("");
     var prochain = S.tournois.filter(function (t) { return t.date && new Date(t.date + "T" + (t.heureDebut || "09:00")) > new Date(); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
     var ouvert = S.tournois.filter(function (x) { return x.inscriptionsOuvertes && !x.poules.length; })[0], enCours = S.tournois.filter(function (x) { return x.poules.length; })[0];
-    // Données réelles pour l'accueil A2 : clubs acceptés, derniers scores, podium d'un tournoi terminé.
+    // Données réelles pour l'accueil : clubs acceptés, derniers scores, podium d'un tournoi terminé.
     var vus = {}, clubs = S.equipes.filter(function (e) { return e.statut === "acceptee" && !vus[e.club] && (vus[e.club] = 1); }).map(function (e) { return e.club; });
     var matchs = [], podium = null;
     S.tournois.forEach(function (t) {
@@ -185,9 +185,9 @@
       t.matchs.forEach(function (m) { var a = equipe(m.a), b = equipe(m.b), live = enDirect(t, m); if (a && b && (L.estJoue(m) || live)) matchs.push({ a: a.club, b: b.club, sa: L.estJoue(m) ? m.sa : "", sb: L.estJoue(m) ? m.sb : "", cat: t.categorie || "", live: live, cle: (t.date || "") + (m.heure || "") }); });
     });
     matchs.sort(function (x, y) { return (y.live - x.live) || (x.cle < y.cle ? 1 : -1); });
-    var dejaVu = calme; try { dejaVu = dejaVu || !!sessionStorage.getItem("a2-intro"); } catch (e) {}
+    var dejaVu = calme; try { dejaVu = dejaVu || !!sessionStorage.getItem("oc-intro"); } catch (e) {}
     var premier = prochain || S.tournois.filter(function (x) { return x.date; })[0];
-    page(AccueilA2.html({
+    page(AccueilOC.html({
       nom: S.organisateur.nom, evenement: S.organisateur.evenement || S.organisateur.nom, logo: S.organisateur.logo,
       cats: S.tournois.map(function (x) { return x.categorie; }).filter(Boolean).join(" · "),
       dateTxt: premier ? dateFr(premier.date) : "", lieu: premier ? premier.lieu || "" : "",
@@ -195,7 +195,7 @@
       lienInscription: ouvert ? "#/inscription/" + ouvert.id : "#/inscription", lienDirect: enCours ? "#/t/" + enCours.id : "",
       cartesHtml: cartes, nbTournois: S.tournois.length, adminOk: adminOk, clubs: clubs, matchs: matchs, podium: podium, dejaVu: dejaVu
     }), "#/");
-    AccueilA2.monter();
+    AccueilOC.monter();
   }
 
   /* ---------- Page publique d'un tournoi ---------- */
