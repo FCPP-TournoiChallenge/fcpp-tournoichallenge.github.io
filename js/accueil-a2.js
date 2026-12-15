@@ -99,10 +99,10 @@ window.AccueilA2 = (function () {
     var maillots = ["#ff6a13", "#ff6a13", "#fff", "#9c9ea3", "#3a3c41", "#1f4fb4"], peaux = ["#e9c4a0", "#c68c5f", "#8d5a3b", "#f3d3b5"];
     $$(".rang", root).forEach(function (r) { for (var i = 0; i < (innerWidth < 760 ? 32 : 96); i++) { var f = document.createElement("div"); f.className = "fan"; f.innerHTML = '<i style="background:' + peaux[i % 4] + '"></i><b style="background:' + maillots[Math.floor(Math.random() * 6)] + '"></b>'; f.style.animationDelay = (-Math.random()) + "s"; r.appendChild(f); } });
     var voix = $(".voix", root), txt = voix.textContent;
-    voix.innerHTML = txt.split("").map(function (c) { return "<span>" + (c === " " ? "&nbsp;" : h(c)) + "</span>"; }).join("");
-    if (root.classList.contains("deja")) $$("span", voix).forEach(function (s) { s.classList.add("v"); });
+    voix.innerHTML = txt.split(" ").map(function (mot) { return '<span class="mot">' + mot.split("").map(function (c) { return "<span>" + h(c) + "</span>"; }).join("") + "</span>"; }).join(" ");
+    if (root.classList.contains("deja")) $$("span span", voix).forEach(function (s) { s.classList.add("v"); });
     else {
-      $$("span", voix).forEach(function (s, i) { later(function () { s.classList.add("v"); }, 200 + i * 28); });
+      $$("span span", voix).forEach(function (s, i) { later(function () { s.classList.add("v"); }, 200 + i * 28); });
       var t0 = performance.now();
       every(function () { if (performance.now() - t0 > 4300) return; var f = document.createElement("span"); f.className = "photo"; f.style.left = (Math.random() < .5 ? 5 + Math.random() * 25 : 70 + Math.random() * 25) + "%"; f.style.top = (30 + Math.random() * 50) + "%"; tun.appendChild(f); later(function () { f.remove(); }, 320); }, 140);
     }
