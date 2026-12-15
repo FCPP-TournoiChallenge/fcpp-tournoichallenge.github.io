@@ -966,3 +966,6 @@ footer .credit a svg{width:14px;height:14px;color:#ffb98c}
 .g2>label.ch,.g3>label.ch,.g4>label.ch{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:6px;align-items:end}
 .g2>label.ch>small,.g3>label.ch>small,.g4>label.ch>small{align-self:start}
 label.ch>input:not([type=checkbox]):not([type=radio]),label.ch>select{height:48px}
+
+/* Téléphone : tout un peu plus petit (polices, boutons, cartes), sauf le texte saisi qui reste à 16 px réels pour éviter le zoom de l'iPhone */
+@media (max-width:640px){html{zoom:.86}input,select,textarea{font-size:18.6px}}
