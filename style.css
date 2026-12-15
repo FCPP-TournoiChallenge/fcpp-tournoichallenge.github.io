@@ -1422,3 +1422,9 @@ footer .credit a svg{color:var(--orange2)}
   .br-col h4{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){.br-col,.br-trophee.gagne,.br-trophee.gagne .ico{animation:none}}
+
+/* ---------- 3.5.1 · Pied de page collé en bas quand la page est courte ---------- */
+#app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#app>main{flex:1 0 auto}
+#app>footer,#app>header,#app>.mode{flex:none}
+@media (max-width:640px){#app{min-height:calc(100vh / .86);min-height:calc(100dvh / .86)}}
