@@ -3,6 +3,9 @@
 Site des tournois de jeunes du FCPP : inscription des clubs en ligne, validation par les organisateurs,
 tirage au sort, saisie des scores, classements et phase finale en direct. Fonctionne sur ordinateur et sur téléphone.
 
+- **Site en ligne** : https://fcpp-tournoichallenge.github.io/
+- **Télécharger le site complet (zip)** : [dernière version publiée](https://github.com/FCPP-TournoiChallenge/fcpp-tournoichallenge.github.io/releases/latest)
+
 ## Ce que fait le site
 
 **Pour les clubs (public)**
