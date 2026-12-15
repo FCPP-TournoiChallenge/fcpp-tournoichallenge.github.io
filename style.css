@@ -914,3 +914,6 @@ footer{background:repeating-linear-gradient(90deg,#1f7a3c 0 80px,#1a6c35 80px 16
 /* Crédit du développeur */
 footer .credit{margin-top:4px;font:500 13px "Barlow Condensed",sans-serif;letter-spacing:.05em;color:#bfe0c9;text-transform:none}
 footer .credit b{color:#fff;font-weight:700}
+footer .credit a{display:inline-flex;align-items:center;gap:5px;color:#fff;border-bottom:1px dashed rgba(255,255,255,.5)}
+footer .credit a:hover{color:#ffb98c;border-bottom-color:#ffb98c}
+footer .credit a svg{width:14px;height:14px;color:#ffb98c}
