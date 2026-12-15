@@ -205,7 +205,7 @@
     S.tournois.forEach(function (t) {
       var c = calcul(t);
       if (!podium && c.podium && equipe(c.podium[0])) podium = { cat: t.categorie || "", noms: c.podium.map(function (id) { var e = id ? equipe(id) : null; return e ? e.club : "?"; }), logos: c.podium.map(function (id) { var e = id ? equipe(id) : null; return e && e.logo || ""; }) };
-      t.matchs.forEach(function (m) { var a = equipe(m.a), b = equipe(m.b), live = enDirect(t, m); if (a && b && (L.estJoue(m) || live)) matchs.push({ a: a.club, b: b.club, la: a.logo || "", lb: b.logo || "", sa: L.estJoue(m) ? m.sa : "", sb: L.estJoue(m) ? m.sb : "", cat: t.categorie || "", buts: (m.buts || []).slice().sort(triButs).map(function (x) { return { c: x.c, t: x.p + (vide(x.mn) ? "" : " " + x.mn + "'") }; }), live: live, cle: (t.date || "") + (m.heure || "") }); });
+      t.matchs.forEach(function (m) { var a = equipe(m.a), b = equipe(m.b), live = enDirect(t, m); if (a && b && (L.estJoue(m) || live)) matchs.push({ a: a.club, b: b.club, la: a.logo || "", lb: b.logo || "", sa: L.estJoue(m) ? m.sa : "", sb: L.estJoue(m) ? m.sb : "", cat: t.categorie || "", buts: (m.buts || []).slice().sort(triButs).map(function (x) { return { c: x.c, t: x.p + (vide(x.mn) ? "" : " " + x.mn + "'") + (x.pd ? " (" + x.pd + ")" : "") }; }), live: live, cle: (t.date || "") + (m.heure || "") }); });
     });
     matchs.sort(function (x, y) { return (y.live - x.live) || (x.cle < y.cle ? 1 : -1); });
     var dejaVu = calme; try { dejaVu = dejaVu || !!sessionStorage.getItem("oc-intro"); } catch (e) {}
@@ -261,15 +261,19 @@
   function triButs(a, b) { return (vide(a.mn) ? 999 : +a.mn) - (vide(b.mn) ? 999 : +b.mn); }
   function butsHtml(m) {
     if (!m.buts || !m.buts.length) return "";
-    var col = function (c) { return m.buts.filter(function (b) { return b.c === c; }).sort(triButs).map(function (b) { return '<span>' + h(b.p) + (b.csc ? " <small>c.s.c.</small>" : "") + (vide(b.mn) ? "" : " <i>" + h(b.mn) + "'</i>") + '</span>'; }).join(""); };
+    var col = function (c) { return m.buts.filter(function (b) { return b.c === c; }).sort(triButs).map(function (b) { return '<span>' + h(b.p) + (b.csc ? " <small>c.s.c.</small>" : "") + (vide(b.mn) ? "" : " <i>" + h(b.mn) + "'</i>") + (b.pd ? ' <em class="pd">passe ' + h(b.pd) + '</em>' : "") + '</span>'; }).join(""); };
     return '<div class="buts"><div>' + col("a") + '</div><span class="bi">' + BALLON + '</span><div class="d">' + col("b") + '</div></div>';
   }
-  function topButeurs(t, c) {
+  function topJoueurs(t, c, champ, titre, unite, cls) {
     var cpt = {};
-    c.poule.concat(c.finale).forEach(function (m) { (m.buts || []).forEach(function (b) { if (b.csc) return; var eid = b.c === "a" ? m.a : m.b; if (!eid) return; var k = eid + "|" + b.p; (cpt[k] = cpt[k] || { e: eid, p: b.p, n: 0 }).n++; }); });
+    c.poule.concat(c.finale).forEach(function (m) { (m.buts || []).forEach(function (b) { if (b.csc || !b[champ]) return; var eid = b.c === "a" ? m.a : m.b; if (!eid) return; var k = eid + "|" + b[champ]; (cpt[k] = cpt[k] || { e: eid, p: b[champ], n: 0 }).n++; }); });
     var l = Object.keys(cpt).map(function (k) { return cpt[k]; }).sort(function (a, b) { return b.n - a.n || (a.p < b.p ? -1 : 1); }).slice(0, 10);
     if (!l.length) return "";
-    return '<div class="carte buteurs"><h3>' + BALLON + 'Meilleurs buteurs</h3><ol>' + l.map(function (x, i) { var e = equipe(x.e); return '<li><span class="rg">' + (i + 1) + '</span>' + logo(e) + '<span class="nm"><b>' + h(x.p) + '</b><small>' + h(e ? e.club : "") + '</small></span><span class="nb">' + x.n + ' but' + (x.n > 1 ? "s" : "") + '</span></li>'; }).join("") + '</ol></div>';
+    return '<div class="carte buteurs ' + cls + '"><h3>' + BALLON + titre + '</h3><ol>' + l.map(function (x, i) { var e = equipe(x.e); return '<li><span class="rg">' + (i + 1) + '</span>' + logo(e) + '<span class="nm"><b>' + h(x.p) + '</b><small>' + h(e ? e.club : "") + '</small></span><span class="nb">' + x.n + ' ' + unite + (x.n > 1 ? "s" : "") + '</span></li>'; }).join("") + '</ol></div>';
+  }
+  function topButeurs(t, c) {
+    var b = topJoueurs(t, c, "p", "Meilleurs buteurs", "but", ""), p = topJoueurs(t, c, "pd", "Meilleurs passeurs", "passe", "passeurs");
+    return b || p ? '<div class="tops">' + b + p + '</div>' : "";
   }
   function editerButs(m, fini) {
     var ea = equipe(m.a), eb = equipe(m.b); if (!ea || !eb) return;
@@ -287,18 +291,26 @@
       var ecart = L.estJoue(m) && (nb("a") !== +m.sa || nb("b") !== +m.sb);
       var pour = cSel === "a" ? ea : eb, contre = cSel === "a" ? eb : ea, pc = prenoms(contre);
       v.innerHTML = '<div class="boite buts-boite"><h3>Buteurs</h3><div class="bscore">' + logo(ea) + '<b>' + h(ea.club) + '</b><span>' + sc(m.sa) + ' – ' + sc(m.sb) + '</span><b>' + h(eb.club) + '</b>' + logo(eb) + '</div>' +
-        '<div class="bl">' + (buts.length ? buts.map(function (b) { var i = m.buts.indexOf(b); return '<div class="bl-l"><span class="mn">' + (vide(b.mn) ? "" : h(b.mn) + "'") + '</span>' + logo(b.c === "a" ? ea : eb) + '<b>' + h(b.p) + (b.csc ? " <small>c.s.c.</small>" : "") + '</b><button type="button" data-x="' + i + '" aria-label="Retirer ce but">×</button></div>'; }).join("") : '<p class="doux">Aucun buteur saisi pour ce match.</p>') + '</div>' +
+        '<div class="bl">' + (buts.length ? buts.map(function (b) { var i = m.buts.indexOf(b); return '<div class="bl-l"><span class="mn">' + (vide(b.mn) ? "" : h(b.mn) + "'") + '</span>' + logo(b.c === "a" ? ea : eb) + '<b>' + h(b.p) + (b.csc ? " <small>c.s.c.</small>" : "") + (b.pd ? ' <small>· passe ' + h(b.pd) + '</small>' : "") + '</b><button type="button" data-x="' + i + '" aria-label="Retirer ce but">×</button></div>'; }).join("") : '<p class="doux">Aucun buteur saisi pour ce match.</p>') + '</div>' +
         (ecart ? '<p class="alerte">Buteurs saisis : ' + nb("a") + ' – ' + nb("b") + ', alors que le score est ' + m.sa + ' – ' + m.sb + '.</p>' : "") +
         '<div class="bf"><label class="ch">Équipe qui marque<select id="b-c"><option value="a"' + (cSel === "a" ? " selected" : "") + '>' + h(ea.club) + '</option><option value="b"' + (cSel === "b" ? " selected" : "") + '>' + h(eb.club) + '</option></select></label>' +
         '<label class="ch">Buteur<select id="b-p">' + prenoms(pour).map(function (p) { return '<option value="j:' + h(p) + '">' + h(p) + '</option>'; }).join("") +
         '<option value="autre">Autre prénom…</option>' + (pc.length ? '<optgroup label="Contre son camp (' + h(contre.club) + ')">' + pc.map(function (p) { return '<option value="csc:' + h(p) + '">' + h(p) + ' (c.s.c.)</option>'; }).join("") + '</optgroup>' : "") + '</select></label>' +
         '<label class="ch">Minute<input id="b-mn" type="number" inputmode="numeric" min="0" max="200" placeholder="ex. 12"></label>' +
-        '<label class="ch" id="b-autre-l" style="display:none">Prénom<input id="b-autre" maxlength="30" autocomplete="off"></label></div>' +
-        '<p class="doux bnote">Seul le prénom s\'affiche sur le site, jamais le nom de famille. Le score se met à jour avec les buts ajoutés.</p>' +
+        '<label class="ch" id="b-autre-l" style="display:none">Prénom<input id="b-autre" maxlength="30" autocomplete="off"></label>' +
+        '<label class="ch" id="b-pd-l">Passe décisive<select id="b-pd"><option value="">Aucune</option>' + prenoms(pour).map(function (p) { return '<option value="j:' + h(p) + '">' + h(p) + '</option>'; }).join("") + '<option value="autre">Autre prénom…</option></select></label>' +
+        '<label class="ch" id="b-pda-l" style="display:none">Prénom du passeur<input id="b-pda" maxlength="30" autocomplete="off"></label></div>' +
+        '<p class="doux bnote">Seuls les prénoms s\'affichent sur le site, jamais le nom de famille. Le score se met à jour avec les buts ajoutés.</p>' +
         '<div class="b"><button type="button" class="btn sec" data-f>Fermer</button><button type="button" class="btn" data-ajout>Ajouter le but</button></div></div>';
       $("#b-c", v).onchange = function () { cSel = this.value; rendre(); };
-      var bp = $("#b-p", v), maj = function () { $("#b-autre-l", v).style.display = bp.value === "autre" ? "" : "none"; };
-      bp.onchange = function () { maj(); if (bp.value === "autre") $("#b-autre", v).focus(); }; maj();
+      var bp = $("#b-p", v), bd = $("#b-pd", v), maj = function () {
+        var csc = bp.value.indexOf("csc:") === 0;
+        $("#b-autre-l", v).style.display = bp.value === "autre" ? "" : "none";
+        $("#b-pd-l", v).style.display = csc ? "none" : "";
+        $("#b-pda-l", v).style.display = !csc && bd.value === "autre" ? "" : "none";
+      };
+      bp.onchange = function () { maj(); if (bp.value === "autre") $("#b-autre", v).focus(); };
+      bd.onchange = function () { maj(); if (bd.value === "autre") $("#b-pda", v).focus(); }; maj();
     }
     function fermer() { document.removeEventListener("keydown", echap); document.body.removeChild(v); if (fini) fini(); }
     function echap(ev) { if (ev.key === "Escape") fermer(); }
@@ -311,6 +323,8 @@
         if (!p) { toast("Indiquez le prénom du buteur"); return; }
         p = p.charAt(0).toUpperCase() + p.slice(1);
         var but = { c: cSel, p: p, mn: mn === "" ? null : Math.max(0, Math.min(200, Math.round(+mn))) }; if (val.indexOf("csc:") === 0) but.csc = true;
+        var vd = $("#b-pd", v).value, pd = but.csc ? "" : vd === "autre" ? ($("#b-pda", v).value.trim().split(/\s+/)[0] || "") : vd.replace(/^j:/, "");
+        if (pd) { pd = pd.charAt(0).toUpperCase() + pd.slice(1); if (pd !== p) but.pd = pd; }
         var av2 = nb(cSel); m.buts = (m.buts || []).concat([but]); majScore(cSel, av2, av2 + 1); sauver(); rendre(); return;
       }
       if (ev.target.closest("[data-f]") || ev.target === v) fermer();
