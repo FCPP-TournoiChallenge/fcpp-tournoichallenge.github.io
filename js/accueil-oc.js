@@ -12,6 +12,11 @@ window.AccueilOC = (function () {
   function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
   function court(n) { return String(n || "").replace(/^(AS|FC|ES|US|SC|AJ|JS|ASC|AC|CS)\s+/i, ""); }
   function ini(n) { var m = court(n).split(/[\s-]+/).filter(Boolean); return ((m[0] || "?")[0] + (m[1] ? m[1][0] : (m[0] || "")[1] || "")).toUpperCase(); }
+  function butsAcc(m) {
+    if (!m.buts || !m.buts.length) return "";
+    var col = function (c) { return m.buts.filter(function (b) { return b.c === c; }).map(function (b) { return "<span>" + h(b.t) + "</span>"; }).join(""); };
+    return '<div class="oc-bu"><div>' + col("a") + '</div><div>' + col("b") + '</div></div>';
+  }
   function blason(nom, logo) { return logo ? '<img class="os-ecu" src="' + h(logo) + '" alt="">' : '<i>' + h(ini(nom)) + '</i>'; }
   var BALLE = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#1b1f24" stroke-width="1.5"/><polygon points="20,12 27,17 24.5,25 15.5,25 13,17" fill="#1b1f24"/><path d="M20 12V3M27 17l8-3M24.5 25l5 7M15.5 25l-5 7M13 17l-8-3" stroke="#1b1f24" stroke-width="1.5"/></svg>';
   var ICO = {
@@ -45,7 +50,7 @@ window.AccueilOC = (function () {
         d.matchs.slice(0, 4).map(function (m) {
           var sa = m.sa === "" || m.sa == null ? "–" : m.sa, sb = m.sb === "" || m.sb == null ? "–" : m.sb;
           return '<div class="oc-m' + (m.live ? " live" : "") + '"><div class="oc-mi"><span>' + h(m.cat) + '</span><span>' + (m.live ? "● En cours" : "Terminé") + '</span></div>' +
-            '<div class="oc-me">' + blason(m.a, m.la) + h(m.a) + '</div><div class="oc-ms">' + h(sa) + ' – ' + h(sb) + '</div><div class="oc-me">' + blason(m.b, m.lb) + h(m.b) + '</div></div>';
+            '<div class="oc-me">' + blason(m.a, m.la) + h(m.a) + '</div><div class="oc-ms">' + h(sa) + ' – ' + h(sb) + '</div><div class="oc-me">' + blason(m.b, m.lb) + h(m.b) + '</div>' + butsAcc(m) + '</div>';
         }).join("") + '</div></section>';
     }
     /* étapes */

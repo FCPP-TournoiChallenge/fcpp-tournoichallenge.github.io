@@ -11,7 +11,7 @@
   var instant = { reglages: "", tournois: {}, versions: {}, pub: {}, prive: {} };
   var organisateur = false, admin = false, utilisateur = null;
   var DOMAINE = "fcpp.invalid"; // comptes créés par identifiant : identifiant@fcpp.invalid (voir supabase/functions/organisateurs)
-  var CHAMPS_SCORE = ["sa", "sb", "ta", "tb"];
+  var CHAMPS_SCORE = ["sa", "sb", "ta", "tb", "buts"];
 
   function err(r) { if (r && r.error) throw new Error(r.error.message || String(r.error)); return r ? r.data : null; }
   /* Les équipes de la phase finale sont recalculées à l'affichage : on ne les stocke pas. */
