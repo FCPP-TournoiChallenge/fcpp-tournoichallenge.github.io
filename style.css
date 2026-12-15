@@ -1011,3 +1011,111 @@ label.ch>input:not([type=checkbox]):not([type=radio]),label.ch>select{height:48p
   .adm .stats span{font-size:11.5px}
   .stats b{font-size:24px}
 }
+
+/* ================= Thème 3.0 « Orange club » : couleurs du maillot, PC et téléphone ================= */
+:root{--nuit:#1b1f24;--anth:#1b1f24;--anth2:#2a3038;--orange:#f26a1b;--orange2:#ff8a3d;--gris:#f4f4f2;--gris2:#e6e6e3;--doux:#6b7178;--texte:#1b1f24}
+body{background:var(--gris)}
+/* en-tête orange */
+.top{background:var(--orange);border-bottom:0;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand img{background:#fff;border-radius:50%;padding:3px;filter:none}
+.brand small{color:#ffe0cc}
+.nav a{color:#fff}
+.nav a.on,.nav a:hover{background:rgba(0,0,0,.16);box-shadow:none}
+.nav a.admin{border:1.5px solid rgba(255,255,255,.55)}
+/* boutons en pilule */
+.btn{border-radius:999px;box-shadow:none;font:700 15px Inter,sans-serif;text-transform:none;letter-spacing:0}
+.btn:active{transform:scale(.97);box-shadow:none}
+.btn:not(.sec):not(.rouge):hover{box-shadow:0 6px 16px rgba(242,106,27,.3)}
+.btn.sec,.btn.vert,.btn.rouge,.btn.sombre,.btn.clair{box-shadow:none}
+.btn.clair{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.btn.sombre{background:var(--anth)}
+.btn.petit{font-size:13.5px}
+/* cartes blanches */
+.carte,.poule,.match,.side,.equipe,.tcarte{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.feuille .poule,.feuille .match,.feuille .carte,.feuille .equipe{box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 1px #ececea}
+/* bandeau du tournoi : orange arrondi */
+.couverture{background:var(--orange);border-radius:0 0 34px 34px;padding-bottom:96px}
+.couverture:after{display:none}
+.couverture h1{text-shadow:none}
+.couverture .meta{color:#ffe9dc}
+.couverture .tuile{box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.couverture .pastille{background:var(--anth);color:#fff}
+.couverture .btn:not(.clair){background:var(--anth)}
+/* onglets : carte blanche posée sur le bandeau, onglet ouvert en noir */
+.feuille{border-radius:22px;box-shadow:0 14px 36px rgba(0,0,0,.1)}
+.onglets.noir{background:#fff;padding:8px;gap:6px;border-bottom:1px solid #ececea}
+.onglets.noir a{color:var(--doux);font:700 13.5px Inter,sans-serif;letter-spacing:0;text-transform:none;border-radius:12px}
+.onglets.noir a:hover{background:var(--gris);color:var(--texte)}
+.onglets.noir a.on{background:var(--anth);color:#fff;box-shadow:none}
+/* poules et classements */
+.poule h3{background:#fff;color:var(--texte);border-bottom:1px solid #ececea}
+.poule h3 small{color:var(--doux)}
+table.cl tr.q td:first-child{box-shadow:inset 3px 0 0 var(--orange)}
+table.cl tr.q td.rg{color:var(--orange)}
+/* matchs : score dans une pastille noire */
+.match .score{background:var(--anth);color:#fff}
+.match .score.att{background:transparent;color:#b9bec8}
+.tour h4{color:var(--texte)}
+/* cartes de tournoi */
+.tcarte .h{background:var(--orange)}
+.tcarte .h span{color:#ffe9dc}
+.tcarte .h .num{color:var(--anth)}
+.tcarte:hover .h h2{color:var(--anth)}
+/* menu du bas blanc */
+.bas{background:#fff;border-top:0;box-shadow:0 -1px 0 var(--gris2),0 -4px 16px rgba(0,0,0,.05)}
+.bas a{color:#8a8f96;font:700 11px Inter,sans-serif;text-transform:none;letter-spacing:0}
+.bas a.on{color:var(--orange)}
+/* pied de page */
+footer{background:var(--anth);color:#cfd3d8;border-top:4px solid var(--orange)}
+footer .credit{color:#a9afb6}
+footer .credit a svg{color:var(--orange2)}
+/* connexion */
+.connexion .co-tete{background:var(--orange)}
+.connexion .co-tete:after{display:none}
+.connexion .co-tete span{color:#fff}
+/* espace organisateurs */
+.adm .side{background:#fff;color:var(--texte);background-image:none;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.adm .side-tete{background:var(--orange);border-bottom:0}
+.adm .side-tete small{color:#ffe0cc}
+.adm .side h4{color:var(--doux)}
+.adm .side a{color:var(--texte)}
+.adm .side a:hover{background:var(--gris)}
+.adm .side a.on{background:var(--orange);color:#fff;box-shadow:none}
+.adm .side a.ajout{border-color:#f6c3a3;color:var(--orange)}
+.adm .side a.sortie{color:var(--doux);border-top-color:#ececea}
+.adm .titre{background:var(--orange);border-bottom:0;border-radius:20px}
+.adm .titre:after{display:none}
+.adm .titre .surtitre{color:#ffe0cc}
+.adm .titre .btn:not(.clair){background:var(--anth)}
+.adm .titre+.onglets{margin-top:-14px;margin-left:12px;margin-right:12px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.1);position:relative;z-index:1}
+.adm .onglets.noir{background:#fff;padding:6px}
+.adm .onglets.noir a.on{background:var(--anth);color:#fff}
+.adm .onglets.noir a.on .n{background:var(--orange);color:#fff}
+.adm .stats div{background:var(--anth)}
+.adm .stats span{color:#a9afb6}
+.adm .tadm-cat{background:var(--orange);border-right-color:var(--gris)}
+.adm .tadm-a{background:#fafaf8}
+.adm .tadm-a a{border-color:var(--gris2);box-shadow:0 2px 0 var(--gris2)}
+.adm .tadm-a a.prim{box-shadow:none}
+.adm .carte{border:1px solid #ececea}
+.adm .detail{background:#fafaf8}
+.adm .tadm-j .jauge{background:#ececea}
+
+/* téléphone */
+@media (max-width:640px){
+  .top{background:var(--orange);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+  .top .w{justify-content:flex-start}
+  .brand small{color:#ffe0cc}
+  .couverture{text-align:left;padding:14px 18px 62px;border-radius:0 0 28px 28px}
+  .couverture .tuile{display:none}
+  .couverture .meta{justify-content:flex-start}
+  .couverture .droite{justify-content:flex-start}
+  .feuille{margin-left:2px;margin-right:2px}
+  .onglets.noir{padding:5px;gap:4px;border-bottom:0;background:#fff}
+  .onglets.noir a,.onglets.noir a.on{padding:7px 2px 6px;border-radius:12px;box-shadow:none;color:#8a8f96;font:700 11px Inter,sans-serif;letter-spacing:0}
+  .onglets.noir a.on{background:var(--anth);color:#fff}
+  .adm .titre+.onglets{margin:-12px 8px 14px}
+  .adm .onglets.noir a.on{background:var(--anth)}
+  .bas a{font:700 10.5px Inter,sans-serif}
+  .tour h4{background:var(--anth);border-bottom:3px solid var(--orange)}
+}
