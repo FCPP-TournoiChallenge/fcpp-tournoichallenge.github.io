@@ -1,4 +1,4 @@
-# Challenge de Vendée · FC Pays de Palluau
+# FCPP Tournoi Challenge · FC Pays de Palluau
 
 Site des tournois de jeunes du FCPP : inscription des clubs en ligne, validation par les organisateurs,
 tirage au sort, saisie des scores, classements et phase finale en direct. Fonctionne sur ordinateur et sur téléphone.
@@ -85,6 +85,9 @@ le réactiver d'un clic dans le tableau de bord Supabase, ou ouvrir le site de t
    bouton « Add file » → « Upload files », glisser les fichiers et dossiers, puis « Commit changes ».
 3. Dans le dépôt : **Settings** → **Pages** → « Deploy from a branch » → branche `main`, dossier `/ (root)` → **Save**.
 4. Une minute plus tard, le site est en ligne à l'adresse `https://<votre-compte>.github.io/challenge-vendee/`.
+
+Site actuel : dépôt `FCPP-TournoiChallenge/fcpp-tournoichallenge.github.io` (organisation GitHub du tournoi),
+en ligne à l'adresse **https://fcpp-tournoichallenge.github.io/**.
 
 Avec un compte GitHub gratuit, le dépôt doit être **public** pour utiliser GitHub Pages : n'y mettez jamais de données
 de joueurs (les sauvegardes `.json` restent sur votre ordinateur).

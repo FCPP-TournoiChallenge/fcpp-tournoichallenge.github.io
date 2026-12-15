@@ -1,6 +1,6 @@
 -- © 2026 Oussama Fertini. Tous droits réservés. Utilisation réservée au FC Pays de Palluau (voir LICENSE).
 -- =====================================================================
---  Challenge de Vendée (FC Pays de Palluau) : base de données Supabase
+--  FCPP Tournoi Challenge (FC Pays de Palluau) : base de données Supabase
 --  À coller dans Supabase > SQL Editor > New query, puis « Run ».
 --  Le script peut être relancé : il ne supprime aucune donnée.
 -- =====================================================================
@@ -44,7 +44,7 @@ create table if not exists public.reglages (
   maj timestamptz not null default now()
 );
 alter table public.reglages enable row level security;
-insert into public.reglages (id, data) values (1, '{"nom":"FC Pays de Palluau","evenement":"Challenge de Vendée","sigle":"FCPP","logo":"assets/logo.png"}')
+insert into public.reglages (id, data) values (1, '{"nom":"FC Pays de Palluau","evenement":"FCPP Tournoi Challenge","sigle":"FCPP","logo":"assets/logo.png"}')
   on conflict (id) do nothing;
 drop policy if exists "reglages lecture" on public.reglages;
 create policy "reglages lecture" on public.reglages for select using (true);

@@ -11,7 +11,7 @@
   function tournoiParDefaut(categorie) {
     return {
       id: "t" + Date.now().toString(36) + Math.floor(Math.random() * 1000),
-      nom: "Challenge de Vendée " + (categorie || "U11"), categorie: categorie || "U11", date: "", lieu: "Stade de Palluau",
+      nom: "FCPP Tournoi Challenge " + (categorie || "U11"), categorie: categorie || "U11", date: "", lieu: "Stade de Palluau",
       anneesNaissance: "", inscriptionsOuvertes: true, dateLimite: "", description: "",
       maxEquipes: 16, maxParClub: 1, minJoueurs: 7, maxJoueurs: 12, licenceObligatoire: true,
       nbPoules: 4, qualifiesParPoule: 2, rencontres: 1, phaseFinale: true, petiteFinale: true, chapeaux: true,
@@ -23,7 +23,7 @@
   }
 
   function etatVide() {
-    return { version: 1, organisateur: { nom: "FC Pays de Palluau", sigle: "FCPP", logo: "assets/logo.png", evenement: "Challenge de Vendée", contact: "", motDePasse: "fcpp2027" },
+    return { version: 1, organisateur: { nom: "FC Pays de Palluau", sigle: "FCPP", logo: "assets/logo.png", evenement: "FCPP Tournoi Challenge", contact: "", motDePasse: "fcpp2027" },
       tournois: [], equipes: [] };
   }
 
@@ -64,8 +64,8 @@
   function exemple() {
     var e = etatVide(), divs = racine.Logique.DIVISIONS.slice(1, 9);
     [["U11", "2016 - 2017", 14], ["U13", "2014 - 2015", 12], ["U15", "2012 - 2013", 10]].forEach(function (c, ti) {
-      var t = tournoiParDefaut(c[0]); t.id = "t" + c[0].toLowerCase(); t.nom = "Challenge de Vendée " + c[0]; t.anneesNaissance = c[1];
-      t.date = "2027-06-0" + (5 + (ti === 2 ? 1 : 0)); t.description = "Challenge de Vendée " + c[0] + ", organisé par le FC Pays de Palluau.";
+      var t = tournoiParDefaut(c[0]); t.id = "t" + c[0].toLowerCase(); t.nom = "FCPP Tournoi Challenge " + c[0]; t.anneesNaissance = c[1];
+      t.date = "2027-06-0" + (5 + (ti === 2 ? 1 : 0)); t.description = "FCPP Tournoi Challenge " + c[0] + ", organisé par le FC Pays de Palluau.";
       if (ti === 2) { t.nbPoules = 2; t.qualifiesParPoule = 2; }
       e.tournois.push(t);
       for (var k = 0; k < c[2]; k++) {

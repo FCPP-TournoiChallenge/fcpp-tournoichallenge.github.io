@@ -35,7 +35,7 @@
     var eq = err(await sb.from("equipes").select("*"));
     var pv = organisateur ? err(await sb.from("equipes_prive").select("*")) : [];
     var prive = {}; (pv || []).forEach(function (p) { prive[p.id] = p; });
-    var org = Object.assign({ nom: "FC Pays de Palluau", evenement: "Challenge de Vendée", sigle: "FCPP", logo: "assets/logo.png" }, rg && rg[0] ? rg[0].data : {});
+    var org = Object.assign({ nom: "FC Pays de Palluau", evenement: "FCPP Tournoi Challenge", sigle: "FCPP", logo: "assets/logo.png" }, rg && rg[0] ? rg[0].data : {});
     var S = { version: 1, organisateur: org, tournois: [], equipes: [] };
     instant = { reglages: JSON.stringify(reglagesPublics(org)), tournois: {}, versions: {}, pub: {}, prive: {} };
     // Ordre stable : date, puis âge de la catégorie (U11 avant U13), puis identifiant.
