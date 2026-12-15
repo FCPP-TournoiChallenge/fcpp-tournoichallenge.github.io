@@ -106,7 +106,30 @@
       '<main><div class="w">' + contenu + '</div></main><footer><div>' + h(org.evenement || "") + ' · ' + h(org.nom) + '</div><div class="credit">Site conçu et développé par <a href="https://www.linkedin.com/in/oussama-fertini-2b5bb21a2/" target="_blank" rel="noopener" title="Profil LinkedIn d\'Oussama Fertini"><b>Oussama Fertini</b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg></a> · © 2026 · Utilisation réservée au FC Pays de Palluau</div></footer>' +
       '<nav class="bas">' + nav.map(function (n) { return '<a href="' + n[0] + '" class="' + (actif === n[0] ? "on" : "") + '"><b>' + n[2] + '</b>' + n[1] + '</a>'; }).join("") + '</nav>';
     if (!page.garderDefilement) window.scrollTo(0, 0);
-    animer();
+    animer(); glisserOnglets(); volet();
+  }
+  /* Volet orange quand on change de page (pas au premier affichage ni quand la page se réaffiche). */
+  var dernierePage = null;
+  function volet() {
+    var cle = (location.hash || "#/").split("/").slice(0, 3).join("/"), avant = dernierePage; dernierePage = cle;
+    if (avant === null || avant === cle || page.garderDefilement || calme) return;
+    var v = document.createElement("div"); v.className = "volet"; document.body.appendChild(v); setTimeout(function () { v.remove(); }, 700);
+  }
+  /* Onglets : le fond de l'onglet actif glisse depuis l'onglet précédent. */
+  var dernierOnglet = {};
+  function glisserOnglets() {
+    $$(".onglets").forEach(function (nav) {
+      var on = $(".on", nav); if (!on) return;
+      var cle = $$("a", nav).map(function (a) { return a.getAttribute("href"); }).join("|"), r = on.getBoundingClientRect(), rn = nav.getBoundingClientRect();
+      var pos = { x: r.left - rn.left + nav.scrollLeft, y: r.top - rn.top, w: r.width, h: r.height }, av = dernierOnglet[cle]; dernierOnglet[cle] = pos;
+      if (!av || calme || (av.x === pos.x && av.y === pos.y) || page.garderDefilement) return;
+      var st = getComputedStyle(on), g = document.createElement("i"); g.className = "glisseur";
+      g.style.cssText = "left:" + av.x + "px;top:" + av.y + "px;width:" + av.w + "px;height:" + av.h + "px;background:" + st.backgroundColor + ";border-radius:" + st.borderRadius + ";box-shadow:" + st.boxShadow;
+      if (getComputedStyle(nav).position === "static") nav.style.position = "relative";
+      nav.insertBefore(g, nav.firstChild); on.classList.add("arrive");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { g.style.left = pos.x + "px"; g.style.top = pos.y + "px"; g.style.width = pos.w + "px"; g.style.height = pos.h + "px"; }); });
+      setTimeout(function () { on.classList.remove("arrive"); g.remove(); }, 380);
+    });
   }
 
   /* ---------- Animations ---------- */
@@ -181,8 +204,8 @@
     var matchs = [], podium = null;
     S.tournois.forEach(function (t) {
       var c = calcul(t);
-      if (!podium && c.podium && equipe(c.podium[0])) podium = { cat: t.categorie || "", noms: c.podium.map(function (id) { var e = id ? equipe(id) : null; return e ? e.club : "?"; }) };
-      t.matchs.forEach(function (m) { var a = equipe(m.a), b = equipe(m.b), live = enDirect(t, m); if (a && b && (L.estJoue(m) || live)) matchs.push({ a: a.club, b: b.club, sa: L.estJoue(m) ? m.sa : "", sb: L.estJoue(m) ? m.sb : "", cat: t.categorie || "", live: live, cle: (t.date || "") + (m.heure || "") }); });
+      if (!podium && c.podium && equipe(c.podium[0])) podium = { cat: t.categorie || "", noms: c.podium.map(function (id) { var e = id ? equipe(id) : null; return e ? e.club : "?"; }), logos: c.podium.map(function (id) { var e = id ? equipe(id) : null; return e && e.logo || ""; }) };
+      t.matchs.forEach(function (m) { var a = equipe(m.a), b = equipe(m.b), live = enDirect(t, m); if (a && b && (L.estJoue(m) || live)) matchs.push({ a: a.club, b: b.club, la: a.logo || "", lb: b.logo || "", sa: L.estJoue(m) ? m.sa : "", sb: L.estJoue(m) ? m.sb : "", cat: t.categorie || "", live: live, cle: (t.date || "") + (m.heure || "") }); });
     });
     matchs.sort(function (x, y) { return (y.live - x.live) || (x.cle < y.cle ? 1 : -1); });
     var dejaVu = calme; try { dejaVu = dejaVu || !!sessionStorage.getItem("oc-intro"); } catch (e) {}
@@ -703,7 +726,7 @@
   /* Un autre onglet a modifié les données (ex. : scores saisis à côté) : la page publique se met à jour. */
   if (!EN_LIGNE) window.addEventListener("storage", function (ev) { if (ev.key && ev.key.indexOf("tournoi-fcpp") === 0) { S = D.Stockage.charger(); var hh = location.hash; if (hh.indexOf("#/admin") !== 0 && hh.indexOf("#/inscription") !== 0) route(); } });
   if (EN_LIGNE) {
-    app.innerHTML = '<div class="chargement"><img src="assets/logo.png" alt=""><span>Chargement…</span></div>';
+    app.innerHTML = '<div class="chargement"><img src="assets/logo.png" alt=""><svg class="ch-ballon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#1b1f24" stroke-width="2.5"/><path d="M20 11l7 5-3 8h-8l-3-8z" fill="#1b1f24"/></svg><span>Chargement…</span></div>';
     Distant.charger().then(function (n) { S = n; adminOk = Distant.estOrganisateur(); route(); Distant.ecouter(recharger); },
       function (e) { app.innerHTML = '<div class="w" style="padding:40px 16px"><div class="carte vide">Impossible de joindre la base de données.<br><small>' + h(e && e.message) + '</small><br><br><button class="btn" onclick="location.reload()">Réessayer</button></div></div>'; });
   } else {
